@@ -1,0 +1,32 @@
+menu "App Config"
+
+config APP_I2C_FREQ_HZ
+    int "I2C clock (Hz)"
+    default 400000
+    help
+      I2C master clock for the LCD backpack (and other I2C devices on this port).
+
+config APP_LCD_I2C_ADDR
+    hex "LCD I2C address"
+    default 0x27
+    help
+      Typical PCF8574 backpacks are 0x27 or 0x3F.
+
+# --- Units policy ---
+config APP_UNITS_USCS
+    bool "Use USCS units by default (psi, °F)"
+    default n
+    help
+      If enabled, default display units are USCS (psi/°F). Otherwise metric (kg/cm2/°C).
+
+endmenu
+
+config APP_DEV_I2C_SCAN
+    bool "Enable I2C scan at boot (developer)"
+    default n
+    help
+      When enabled, app_main runs a quick I2C address scan at boot.
+
+
+
+
